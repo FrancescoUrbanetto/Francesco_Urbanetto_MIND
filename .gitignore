@@ -1,0 +1,75 @@
+# Lezioni locali
+/lezioni/
+/ConsoleGame/Pokemon/
+
+.editorconfig
+
+# JetBrains, Rider, ReSharper e dotCover
+.idea/
+.fleet/
+*.iml
+*.ipr
+*.iws
+*.sln.iml
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+*.dotCover
+.dotCover/
+
+# Visual Studio e impostazioni personali
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.slnLaunch.user
+*.VC.db
+*.VC.opendb
+*.sdf
+*.opensdf
+*.ncb
+*.opendb
+*.aps
+*.vsp
+*.vspx
+*.psess
+*.sap
+*.pubxml.user
+*.publishsettings
+_UpgradeReport_Files/
+UpgradeLog*.htm
+UpgradeLog*.XML
+Backup*/
+
+# Visual Studio Code
+.vscode/
+.vscode-test*/
+*.code-workspace
+*.vsix
+.history/
+.ionide/
+
+# Compilazione, test e diagnostica .NET
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+[Aa]rtifacts/
+[Tt]est[Rr]esults*/
+BenchmarkDotNet.Artifacts/
+Generated_Code/
+*.binlog
+*.trx
+*.coverage
+*.coveragexml
+*.pdb
+*.tlog
+*.userprefs
+
+# File temporanei e di recupero
+*.tmp
+*.bak
+*.swp
+*~
