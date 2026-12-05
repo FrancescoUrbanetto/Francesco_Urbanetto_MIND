@@ -59,6 +59,14 @@ Backup*/
 [Aa]rtifacts/
 [Tt]est[Rr]esults*/
 BenchmarkDotNet.Artifacts/
+Generated_Code/
+*.binlog
+*.trx
+*.coverage
+*.coveragexml
+*.pdb
+*.tlog
+*.userprefs
 
 # File temporanei e di recupero
 *.tmp
