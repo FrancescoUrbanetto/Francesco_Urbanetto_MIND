@@ -2,7 +2,7 @@ namespace NarrativeGame;
 
 class Program {
     static void Main() {
-        if (!Console.IsOutputRedirected) Console.Clear();
+        Console.Clear();
         Player player = new Player();
         Dialog? current = initGame();
 

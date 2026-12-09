@@ -69,7 +69,8 @@ class Program {
 
     static void Es3(bool x = true) {
         if (!x) return;
-        Vector3D v = new Vector3D(1, 3, 5);
+        Vector3D v = new Vector3D(1, 3, 5);        
+        Vector3D v2 = new Vector3D(1, 3, 5);
         Console.WriteLine($"Norma: {v.Norma()}");
         Console.WriteLine($"Versore: {v.Versore()}");
 
