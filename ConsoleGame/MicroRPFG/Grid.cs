@@ -81,8 +81,16 @@ public class Grid {
                 break;
 
             case Door door:
-                // TODO: Gestire l'apertura della porta.
-                Utility.MsgBox($"{door} La porta è chiusa.");
+                if (HasEnemiesRemaining()) {
+                    Utility.MsgBox(
+                        "La porta si aprirà solo quando tutti i nemici presenti\nnell’area verranno sconfitti");
+                }
+                else {
+                    door.IsOpen = true;
+                    grid[pos.y][pos.x] = null;
+                    Utility.MsgBox("La porta si è aperta!");
+                }
+
                 break;
         }
     }
@@ -103,6 +111,15 @@ public class Grid {
         grid[nextPos.y][nextPos.x] = player;
     }
 
+    public bool HasEnemiesRemaining() {
+        for (int i = 0; i < grid.Length; i++) {
+            for (int j = 0; j < grid[i].Length; j++) {
+                if (grid[i][j] is Enemy) return true;
+            }
+        }
+
+        return false;
+    }
 
     // generata su codex e anche MsgBox(); come sempre non ho voglia di fare la grafica :) 
     public void UpdateFrame() {

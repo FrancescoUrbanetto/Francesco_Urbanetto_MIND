@@ -2,6 +2,12 @@
 
 public class Door : GameObject {
     private bool isOpen = false;
+
+    public bool IsOpen {
+        get => isOpen;
+        set => isOpen = value;
+    }
+
     private string sprite;
 
     public Door(string sprite) {
