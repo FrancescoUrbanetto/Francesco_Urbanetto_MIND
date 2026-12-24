@@ -68,6 +68,37 @@ Generated_Code/
 *.tlog
 *.userprefs
 
+# Unity - cache e impostazioni locali dei progetti in unity/<progetto>/
+/unity/*/[Ll]ibrary/
+/unity/*/[Tt]emp/
+/unity/*/[Ll]ogs/
+/unity/*/[Uu]ser[Ss]ettings/
+/unity/*/[Mm]emoryCaptures/
+/unity/*/[Rr]ecordings/
+/unity/*/.utmp/
+/unity/*/sysinfo.txt
+
+# Unity - soluzioni e progetti rigenerati dall'editor
+/unity/*/*.csproj
+/unity/*/*.sln
+/unity/*/*.slnx
+/unity/*/*.unityproj
+/unity/*/*.pidb
+/unity/*/*.booproj
+
+# Unity - build, esportazioni e dati generati
+/unity/*/[Bb]uild/
+/unity/*/[Bb]uilds/
+/unity/*/ServerData/
+/unity/*/*.apk
+/unity/*/*.aab
+/unity/*/*.unitypackage
+/unity/*/Assets/StreamingAssets/aa.meta
+/unity/*/Assets/StreamingAssets/aa/
+/unity/*/Assets/AddressableAssetsData/*/*.bin*
+/unity/*/Assets/Plugins/Editor/JetBrains.meta
+/unity/*/Assets/Plugins/Editor/JetBrains/
+
 # File temporanei e di recupero
 *.tmp
 *.bak
