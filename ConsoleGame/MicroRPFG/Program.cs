@@ -3,18 +3,27 @@
 class Program {
     static void Main(string[] args) {
         Grid grid = new Grid();
-
         while (true) {
             Console.Clear();
             grid.UpdateFrame();
 
-            Direction direction = GetInputKey();
-            grid.MovePlayer(direction);
+            ConsoleKey key = Console.ReadKey(true).Key;
+            switch (key) {
+                case ConsoleKey.E:
+                    grid.Interact();
+                    break;
+
+                default:
+                    Direction direction = GetDirection(key);
+                    if (direction == Direction.None) continue;
+                    grid.MovePlayer(direction);
+                    break;
+            }
         }
     }
 
-    static Direction GetInputKey() {
-        return Console.ReadKey(true).Key switch {
+    static Direction GetDirection(ConsoleKey key) {
+        return key switch {
             ConsoleKey.UpArrow or ConsoleKey.W => Direction.Up,
             ConsoleKey.DownArrow or ConsoleKey.S => Direction.Down,
             ConsoleKey.LeftArrow or ConsoleKey.A => Direction.Left,

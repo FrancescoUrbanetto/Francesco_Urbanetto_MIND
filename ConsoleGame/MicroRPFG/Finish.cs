@@ -10,8 +10,7 @@ public class Finish : GameObject {
 
     public override bool IsWalkable() => true;
 
-    public override void Interact() {
-    }
+    public override bool CanInteract() => false;
 
     public override string ToString() => sprite;
 }

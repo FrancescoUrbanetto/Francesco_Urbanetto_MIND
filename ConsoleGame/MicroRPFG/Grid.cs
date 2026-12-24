@@ -27,7 +27,7 @@ public class Grid {
                     'a' => new NPC("🧙"),
                     'b' => new NPC("🧝"),
                     'e' => new Enemy("👹"),
-                    'i' => new Consumable("💰"),
+                    'i' => new LootCrate(),
                     'D' => new Door("🚪"),
                     'F' => new Finish("🏁"),
                     '.' => null,
@@ -37,33 +37,59 @@ public class Grid {
         }
     }
 
-    public void MovePlayer(Direction direction) {
-        Vector2 nextPos = new Vector2();
-        
-        if (nextPos.y < 0 || nextPos.y >= grid.Length ||
-            nextPos.x < 0 || nextPos.x >= grid[nextPos.y].Length)
+    private Vector2 GetAdjacentPosition(Direction direction) {
+        Vector2? pos = direction switch {
+            Direction.Up => player.Position.Up,
+            Direction.Down => player.Position.Down,
+            Direction.Left => player.Position.Left,
+            Direction.Right => player.Position.Right,
+            _ => null
+        };
+
+        if (pos == null || pos.y < 0 || pos.y >= grid.Length ||
+            pos.x < 0 || pos.x >= grid[pos.y].Length)
+            return null;
+
+        return pos;
+    }
+
+    public void Interact() {
+        Vector2? pos = GetAdjacentPosition(player.LastDirection);
+        if (pos == null) return;
+        GameObject? target = grid[pos.y][pos.x];
+
+        if (target == null || !target.CanInteract())
             return;
-        
-        switch (direction) {
-            case Direction.Up:
-                nextPos = player.Position.Up;
+
+        // switch su classi, aggiungendo una variabile funziona lo stesso e in caso posso anche usare metodi di quella variabile dentro il case
+        switch (target) {
+            case LootCrate crate:
+                Consumable item = crate.GetRandomConsumable();
+                player.AddItem(item);
+                grid[pos.y][pos.x] = null;
+                Utility.MsgBox($"Hai trovato {item} nel baule!");
                 break;
 
-            case Direction.Down:
-                nextPos = player.Position.Down;
+            case NPC npc:
+                // TODO: Avviare il dialogo con l'NPC.
+                Utility.MsgBox($"{npc} Salve, viaggiatore!");
                 break;
 
-            case Direction.Left:
-                nextPos = player.Position.Left;
+            case Enemy enemy:
+                // TODO: Avviare il combattimento.
+                Utility.MsgBox($"{enemy} Il nemico ti ha visto!");
                 break;
 
-            case Direction.Right:
-                nextPos = player.Position.Right;
+            case Door door:
+                // TODO: Gestire l'apertura della porta.
+                Utility.MsgBox($"{door} La porta è chiusa.");
                 break;
-
-            default:
-                return;
         }
+    }
+
+    public void MovePlayer(Direction direction) {
+        Vector2? nextPos = GetAdjacentPosition(direction);
+        if (nextPos == null) return;
 
         player.LastDirection = direction;
 
@@ -78,11 +104,25 @@ public class Grid {
     }
 
 
+    // generata su codex e anche MsgBox(); come sempre non ho voglia di fare la grafica :) 
     public void UpdateFrame() {
         ConsoleColor originalColor = Console.ForegroundColor;
 
-        foreach (var row in grid) {
-            foreach (var obj in row) {
+        int filled = (int)(player.Health / 5);
+        string healthBar = new string('█', filled) + new string('░', 20 - filled);
+        var items = player.Items;
+        string[] panel = [
+            "── GIOCATORE ─────────",
+            $"Vita  {player.Health:0.#}/100",
+            healthBar,
+            $"Forza {player.Strenght:0.#}   Schivata {player.Evasion:0.#%}",
+            "",
+            "── INVENTARIO ────────",
+            items.Count == 0 ? "Vuoto" : string.Join("  ", items)
+        ];
+
+        for (int y = 0; y < grid.Length; y++) {
+            foreach (var obj in grid[y]) {
                 Console.ForegroundColor = obj switch {
                     Wall => ConsoleColor.Cyan,
                     Player => ConsoleColor.Green,
@@ -91,9 +131,18 @@ public class Grid {
                 Console.Write($"{obj?.ToString() ?? "·",-2}");
             }
 
-            Console.WriteLine();
+            Console.ForegroundColor = y switch {
+                0 or 5 => ConsoleColor.Yellow,
+                2 when player.Health <= 25 => ConsoleColor.Red,
+                2 when player.Health <= 50 => ConsoleColor.Yellow,
+                2 => ConsoleColor.Green,
+                6 when items.Count == 0 => ConsoleColor.DarkGray,
+                _ => originalColor
+            };
+            Console.WriteLine(y < panel.Length ? $"   {panel[y]}" : "");
         }
 
         Console.ForegroundColor = originalColor;
+        Utility.DrawMessages();
     }
 }

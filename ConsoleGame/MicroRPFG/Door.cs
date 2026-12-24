@@ -10,8 +10,7 @@ public class Door : GameObject {
 
     public override bool IsWalkable() => isOpen ? true : false;
 
-    public override void Interact() {
-    }
+    public override bool CanInteract() => !isOpen;
 
     public override string ToString() => isOpen ? "·" : sprite;
 }

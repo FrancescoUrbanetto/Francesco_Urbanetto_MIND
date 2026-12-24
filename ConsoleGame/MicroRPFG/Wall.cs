@@ -4,6 +4,5 @@ public class Wall : GameObject {
     public override string ToString() => "█";
     public override bool IsWalkable() => false;
 
-    public override void Interact() {
-    }
+    public override bool CanInteract() => false;
 }
