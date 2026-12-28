@@ -16,6 +16,27 @@ public static class EsterEgg {
         ConsoleKey.A
     };
 
+    public static void PrintEsterEgg() {
+        Console.Clear();
+        Utility.WriteColor("""
+                                     pat pat...
+                           _________
+                                    \______
+                           ______    ______)
+                                 \___)___)  ♥
+                                 /\___/\
+                                ( -   - )   Prrrr...
+                                (=  ω  =)
+                                /       \    ╭─╮
+                               (  |   |  )___╯ │
+                                \_(_) (_)/_____╯
+
+                           Hai fatto felice un gatto!
+
+                           """, ConsoleColor.Cyan);
+        Console.WriteLine("  Premi un tasto per tornare alla mappa.");
+    }
+
     public static bool CheckKonamiCode(ConsoleKey key) {
         inputBuffer.Enqueue(key);
 

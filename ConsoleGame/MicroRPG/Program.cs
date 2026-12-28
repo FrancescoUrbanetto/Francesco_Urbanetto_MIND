@@ -10,24 +10,7 @@ class Program {
             ConsoleKey key = Console.ReadKey(true).Key;
 
             if (EsterEgg.CheckKonamiCode(key)) {
-                Console.Clear();
-                Utility.WriteColor("""
-                                             pat pat...
-                                   _________
-                                            \______
-                                   ______    ______)
-                                         \___)___)  ♥
-                                         /\___/\
-                                        ( -   - )   Prrrr...
-                                        (=  ω  =)
-                                        /       \    ╭─╮
-                                       (  |   |  )___╯ │
-                                        \_(_) (_)/_____╯
-
-                                   Hai fatto felice un gatto!
-
-                                   """, ConsoleColor.Cyan);
-                Console.WriteLine("  Premi un tasto per tornare alla mappa.");
+                EsterEgg.PrintEsterEgg();
                 Console.ReadKey(true);
                 continue;
             }
