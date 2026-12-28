@@ -8,6 +8,30 @@ class Program {
             grid.UpdateFrame();
 
             ConsoleKey key = Console.ReadKey(true).Key;
+
+            if (EsterEgg.CheckKonamiCode(key)) {
+                Console.Clear();
+                Utility.WriteColor("""
+                                             pat pat...
+                                   _________
+                                            \______
+                                   ______    ______)
+                                         \___)___)  ♥
+                                         /\___/\
+                                        ( -   - )   Prrrr...
+                                        (=  ω  =)
+                                        /       \    ╭─╮
+                                       (  |   |  )___╯ │
+                                        \_(_) (_)/_____╯
+
+                                   Hai fatto felice un gatto!
+
+                                   """, ConsoleColor.Cyan);
+                Console.WriteLine("  Premi un tasto per tornare alla mappa.");
+                Console.ReadKey(true);
+                continue;
+            }
+
             switch (key) {
                 case ConsoleKey.F or ConsoleKey.E:
                     grid.Interact();
