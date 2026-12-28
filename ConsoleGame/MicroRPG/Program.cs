@@ -9,7 +9,7 @@ class Program {
 
             ConsoleKey key = Console.ReadKey(true).Key;
             switch (key) {
-                case ConsoleKey.E:
+                case ConsoleKey.F or ConsoleKey.E:
                     grid.Interact();
                     break;
 

@@ -5,7 +5,6 @@ public class MagicBarrier : Consumable {
     }
 
     public override bool Use(Player player, Enemy? enemy = null) {
-        player.Evasion = 1;
         return true;
     }
 }

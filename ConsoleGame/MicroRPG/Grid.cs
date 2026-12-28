@@ -125,8 +125,7 @@ public class Grid {
             return;
 
         if (grid[nextPos.y][nextPos.x] is Finish) {
-            Console.Clear();
-            Console.WriteLine("Hai vinto dio merda");
+            Utility.DrawEnding(true, player, "Hai raggiunto la bandiera!");
             Thread.Sleep(1500);
             Environment.Exit(0);
         }

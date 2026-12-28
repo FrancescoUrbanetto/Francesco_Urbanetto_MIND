@@ -16,8 +16,8 @@ public class AncientWarrior : NPC {
 
     protected override void FirstDialogue(Player player) {
         Weapon reward = Random.Shared.Next(2) == 0
-            ? new Weapon("Spada", 10, "🗡️")
-            : new Weapon("Ascia", 15, "🪓");
+            ? new Weapon("Spada", 5, "🗡️")
+            : new Weapon("Ascia", 8, "🪓");
 
         Say("Oh, anche tu qui!");
         Say("Questo posto è pericoloso.");

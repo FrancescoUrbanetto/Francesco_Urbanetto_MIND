@@ -26,12 +26,14 @@ public abstract class NPC : GameObject {
 
     protected abstract void FirstDialogue(Player player);
 
+    // generato dalla IA
     protected ConsoleKey Say(string line) {
         Console.Clear();
-        Console.WriteLine($"{sprite} {Name}\n");
-        Console.WriteLine(EscapeCode);
-        Console.WriteLine();
-        Utility.TypeLine(line);
+        Utility.DrawPortrait($"DIALOGO   {sprite} {Name}", EscapeCode, ConsoleColor.Cyan);
+        Utility.WriteColor("  ┌" + new string('─', 54), ConsoleColor.Yellow);
+        Utility.TypeLine("  │  " + line.Replace("\n", "\n  │  "));
+        Utility.WriteColor("  └" + new string('─', 54), ConsoleColor.Yellow);
+        Utility.WriteColor(line.Contains('\n') ? "     [1 / 2] Scegli" : "     [Invio] Continua", ConsoleColor.Cyan);
         return Console.ReadKey(true).Key;
     }
 

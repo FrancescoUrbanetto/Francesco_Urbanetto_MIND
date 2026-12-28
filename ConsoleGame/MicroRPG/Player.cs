@@ -38,24 +38,14 @@ public class Player : GameObject {
     public bool RemoveItem(Consumable item) => items.Remove(item);
 
     public bool UseItem(Consumable item, Enemy? enemy = null) {
-        if (!items.Contains(item) || !item.Use(this, enemy))
+        if (!items.Contains(item))
             return false;
 
-        switch (item) {
-            case Potion potion:
-                potion.Use(this);
-                break;
-            case MagicBarrier magicBarrier:
-                magicBarrier.Use(this);
-                break;
-            case MagicBomb magicBomb:
-                magicBomb.Use(this, enemy);
-                break;
-        }
+        if (!item.Use(this, enemy))
+            return false;
 
         return RemoveItem(item);
     }
-
 
     private bool HasWeapon() => EquippedWeapon != null;
 
