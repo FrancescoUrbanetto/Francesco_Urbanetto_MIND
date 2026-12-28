@@ -1,7 +1,7 @@
 ﻿namespace MicroRPFG;
 
 public class MagicBomb : Consumable {
-    public float Damage { get; private set; }
+    public float Damage => 50f;
 
     public MagicBomb(string sprite) : base(sprite) {
     }

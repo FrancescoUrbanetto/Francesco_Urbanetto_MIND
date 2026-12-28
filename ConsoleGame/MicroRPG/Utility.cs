@@ -17,14 +17,16 @@ public static class Utility {
 
         while (messages.TryDequeue(out string? message)) {
             Console.Write("> ");
-            for (int i = 0; i < message.Length;) {
-                // Una emoji può occupare più caratteri nella stringa.
-                string symbol = StringInfo.GetNextTextElement(message, i);
-                Console.Write(symbol);
-                i += symbol.Length;
-                Thread.Sleep(15);
-            }
-            Console.WriteLine();
+            TypeLine(message);
         }
+    }
+
+    public static void TypeLine(string message) {
+        for (int i = 0; i < message.Length; i++) {
+            Console.Write(message[i]);
+            Thread.Sleep(15);
+        }
+
+        Console.WriteLine();
     }
 }

@@ -1,4 +1,4 @@
-﻿using System.Runtime.CompilerServices;
+using System.Runtime.CompilerServices;
 
 namespace MicroRPFG;
 
@@ -24,9 +24,22 @@ public class Grid {
                 grid[y][x] = map[y][x] switch {
                     '#' => new Wall(),
                     'S' => player = new Player(new Vector2(x, y), Direction.Up),
-                    'a' => new NPC("🧙"),
-                    'b' => new NPC("🧝"),
-                    'e' => new Enemy("👹"),
+                    'a' => new AncientWarrior(),
+                    'b' => new Wizard(),
+                    'e' => Random.Shared.Next(2) == 0
+                        ? new Ghost("👻", """
+                                          .-.
+                                          (o o)
+                                          | O \
+                                          \ \
+                                          `~~~'
+                                          """)
+                        : new Beast("🐺", """
+                                          ,~~--~~-.
+                                          + | |\
+                                          || |~ |`,/-\
+                                          *\_) \_) `-
+                                          """),
                     'i' => new LootCrate(),
                     'D' => new Door("🚪"),
                     'F' => new Finish("🏁"),
@@ -61,7 +74,7 @@ public class Grid {
         if (target == null || !target.CanInteract())
             return;
 
-        // switch su classi, aggiungendo una variabile funziona lo stesso e in caso posso anche usare metodi di quella variabile dentro il case
+        // switch su classi, aggiungendo un istanza oggetto funziona lo stesso e in caso posso anche usare metodi di quel oggetto dentro il case, l'oggetto prende la reference corrente di target dato che il case è un GameObject target
         switch (target) {
             case LootCrate crate:
                 Consumable item = crate.GetRandomConsumable();
@@ -71,13 +84,20 @@ public class Grid {
                 break;
 
             case NPC npc:
-                // TODO: Avviare il dialogo con l'NPC.
-                Utility.MsgBox($"{npc} Salve, viaggiatore!");
+                npc.Run(player);
                 break;
 
             case Enemy enemy:
-                // TODO: Avviare il combattimento.
-                Utility.MsgBox($"{enemy} Il nemico ti ha visto!");
+                BattleManager btm = new BattleManager(player, enemy);
+                bool wonBattle = btm.RunBattle();
+                if (wonBattle)
+                    grid[pos.y][pos.x] = null;
+                else {
+                    Thread.Sleep(1500);
+                    Environment.Exit(0);
+                }
+
+
                 break;
 
             case Door door:
@@ -103,6 +123,13 @@ public class Grid {
 
         if (grid[nextPos.y][nextPos.x]?.IsWalkable() == false)
             return;
+
+        if (grid[nextPos.y][nextPos.x] is Finish) {
+            Console.Clear();
+            Console.WriteLine("Hai vinto dio merda");
+            Thread.Sleep(1500);
+            Environment.Exit(0);
+        }
 
         grid[player.Position.y][player.Position.x] = null;
 
@@ -133,7 +160,7 @@ public class Grid {
             $"Vita  {player.Health:0.#}/100",
             healthBar,
             $"Forza {player.Strenght:0.#}   Schivata {player.Evasion:0.#%}",
-            "",
+            $"Arma  {player.EquippedWeapon?.Sprite ?? "Nessuna"}",
             "── INVENTARIO ────────",
             items.Count == 0 ? "Vuoto" : string.Join("  ", items)
         ];

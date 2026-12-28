@@ -1,8 +1,11 @@
-﻿namespace MicroRPFG;
+using System.Diagnostics.CodeAnalysis;
+
+namespace MicroRPFG;
 
 public class Player : GameObject {
     public Vector2 Position { get; set; }
     public Direction LastDirection { get; set; }
+    public Weapon? EquippedWeapon { get; set; }
 
 
     // con field posso accedere al compo della property senza dichiararlo in maniera dinamica e diretta
@@ -16,7 +19,6 @@ public class Player : GameObject {
 
     private readonly List<Consumable> items;
     public IReadOnlyList<Consumable> Items => items.AsReadOnly();
-
 
     public Player() {
         Health = 100f;
@@ -38,9 +40,42 @@ public class Player : GameObject {
     public bool UseItem(Consumable item, Enemy? enemy = null) {
         if (!items.Contains(item) || !item.Use(this, enemy))
             return false;
-        // logica utilizzo item
+
+        switch (item) {
+            case Potion potion:
+                potion.Use(this);
+                break;
+            case MagicBarrier magicBarrier:
+                magicBarrier.Use(this);
+                break;
+            case MagicBomb magicBomb:
+                magicBomb.Use(this, enemy);
+                break;
+        }
+
         return RemoveItem(item);
     }
+
+
+    private bool HasWeapon() => EquippedWeapon != null;
+
+    public float Attack(Enemy enemy) {
+        if (HasWeapon()) {
+            enemy.Health -= Strenght + EquippedWeapon.Damage;
+            return Strenght + EquippedWeapon.Damage;
+        }
+        else {
+            enemy.Health -= Strenght;
+            return Strenght;
+        }
+    }
+
+    public float PowerAttack(Enemy enemy) {
+        float dmg = Attack(enemy);
+        Attack(enemy);
+        return dmg * 2;
+    }
+
 
     public override string ToString() => LastDirection switch {
         Direction.Up => "▲",
